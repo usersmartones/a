@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Habesha</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e5e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* የስልክ ፍሬም */
+        .app-container {
+            width: 100%;
+            max-width: 390px;
+            height: 844px;
+            background-color: #E6A100; /* የባንኩ ትክክለኛ ወርቃማ ቀለም */
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* የላይኛው የሎጎ ክፍል */
+        .header {
+            height: 170px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* boa.png ሎጎ ምስል */
+        .brand-img {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-amharic {
+            color: #4A154B; /* Burgundy/Dark Maroon */
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-english {
+            color: #4A154B;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* የታችኛው ዋና ነጭ ካርድ */
+        .main-card {
+            flex: 1;
+            background-color: #FAFAFA;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            justify-content: space-between;
+        }
+
+        /* የሰላምታ እና ቋንቋ ክፍል */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .welcome-text {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            margin-top: 2px;
+        }
+
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            cursor: pointer;
+        }
+
+        /* የ PIN ክፍል */
+        .pin-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .pin-title {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .pin-boxes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pin-box {
+            width: 42px;
+            height: 44px;
+            border: 1px solid #D0D0D0;
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .pin-box.filled {
+            border: 1.5px solid #E6A100;
+            background-color: #FFFDF5;
+        }
+
+        /* የቁልፍ ሰሌዳ (Keypad Grid) */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px 0;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .key {
+            font-size: 26px;
+            color: #222;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .key-action {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Backspace / Delete Icon */
+        .backspace-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Next/Enter ቁልፍ */
+        .enter-btn {
+            width: 52px;
+            height: 52px;
+            background-color: #E2E2E2;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777777;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .enter-btn.active {
+            background-color: #E6A100;
+            color: #FFFFFF;
+        }
+
+        /* የታችኛው መነሻ ማውጫ (Bottom Navigation) */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #EBEBEB;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            color: #222;
+            width: 22px;
+            height: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- የተስተካከለው የሎጎ እና የጽሁፍ ክፍል -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV0AAAEtCAMAAACcdENEAAAAM1BMVEX///////////////////////////////////////////////////////////8AAAD///8VtYL2AAAAEHRSTlOQcDBQELCgwGDggEDwINAA6OQAWwAACwdJREFUeNrtnQli4jAMRVXaAiFQuP9ph+m004UsX7IkK7Y4ACTP+OUnsSW62nxOw/G6lc/xfDL6ZrKie7sdxk2wHd9utw3Svd32l/BsL69/D3RrdN8P+nY+vYRm+3I637ZI93D79wmt3+PwcZRbpRtYv+PXMW6XblD9XvbfjnDLdAPq91O4LdANp9//wm2Dbij9jg8Ht3m6YfT7Q7jt0A2h31/CbYhuAP3+Fm5TdCvrd5w7qlboVtTvlHCbo1tJv9PC/ZxR7dCtot8Z4bZI112/49rhtEXXVb8Lwm2Vrpt+F4XbLF0n/S4Lt2G6DvodweNokq6xfteF2zhdQ/0iwm2d7l2/z/WE2z7d+8ntagm3B7p3/b7UEW4fdG+ai40Ywu2ErqJ+OcLthq6SfkfRL3dAV0G/XOF2RbdQv3zh9kW3SL8C4fZGV6zfseQn+6Er0q9QuD3SZetXLNwu6TL1Kxdup3QZ+h0Vfqs7uqB+y4TbMV1Av6XC7Znuqn6Lhds33UX9jno/0ivdWf2qCDfpTupXSbhJ9/55fDE/qn5/0k26STfpJt2km3STbtJNukk36SbdpJt0k27S1fhckq4h3WvSTbpudN+SriHdW9JNukk36SbdpJt0k27STbpJN+mGpHtNukk36d4/Q9J1/oGkm3STbtJNukk36SbdpJt0k27STbpJN+km3aSbdJNu0u2T7tN5Q3TPTxuje32hzdAls9YMZnSv18thE3QPhnXtDeler+MQnu5g2pPBlK6afq3omgnXh66Sfo3oknUvHGu6Ovo1oXuw7+NkT1dDvwZ0B48eZB50y/WrTtdauK50S/WrTZecej860S3Ury7dg1vjPDe6RfrVpDs4Nn10pFugXz26TsKtQVesXzW65Nts15euVL9KdA/ejaK96cr0q0J38G9yrkr38gr1AeWXH1Wgiwn36fUSlO67VN+QP8jL3p0uJNz3aaXZCVKP7vHjHwn1Ad0dXOlCwr28fvzLj+Hojl8FGbBWHM+DG11IuC+nb4MxhqL7q0o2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" alt="Login Habesha" class="brand-img">
+                <div class="logo-text-group">
+                    <span class="logo-amharic">አቢሲንያ ባንክ</span>
+                    <span class="logo-english">Bank of Abyssinia</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card Section -->
+        <div class="main-card">
+            <!-- Welcome Bar -->
+            <div class="top-bar">
+                <div>
+                    <div class="welcome-text">Welcome back</div>
+                    <div class="user-name">User</div>
+                </div>
+                <div class="lang-selector">
+                    <i data-lucide="globe" style="width:18px; height:18px;"></i>
+                    <span>English</span>
+                    <i data-lucide="chevron-down" style="width:16px; height:16px;"></i>
+                </div>
+            </div>
+
+            <!-- PIN Section -->
+            <div class="pin-section">
+                <div class="pin-title">Enter PIN</div>
+                <div class="pin-boxes">
+                    <div class="pin-box" id="pin-0"></div>
+                    <div class="pin-box" id="pin-1"></div>
+                    <div class="pin-box" id="pin-2"></div>
+                    <div class="pin-box" id="pin-3"></div>
+                    <div class="pin-box" id="pin-4"></div>
+                    <div class="pin-box" id="pin-5"></div>
+                </div>
+            </div>
+
+            <!-- Keypad Section -->
+            <div class="keypad">
+                <div class="key" onclick="appendPin('1')">1</div>
+                <div class="key" onclick="appendPin('2')">2</div>
+                <div class="key" onclick="appendPin('3')">3</div>
+                <div class="key" onclick="appendPin('4')">4</div>
+                <div class="key" onclick="appendPin('5')">5</div>
+                <div class="key" onclick="appendPin('6')">6</div>
+                <div class="key" onclick="appendPin('7')">7</div>
+                <div class="key" onclick="appendPin('8')">8</div>
+                <div class="key" onclick="appendPin('9')">9</div>
+                
+                <!-- Backspace ቁልፍ -->
+                <div class="key key-action" onclick="removePin()">
+                    <div class="backspace-btn">
+                        <svg width="34" height="24" viewBox="0 0 24 18" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 2H9L2 9l7 7h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"></path>
+                            <line x1="18" y1="6" x2="12" y2="12"></line>
+                            <line x1="12" y1="6" x2="18" y2="12"></line>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="key" onclick="appendPin('0')">0</div>
+                
+                <!-- Enter/Next ቁልፍ -->
+                <div class="key key-action">
+                    <div class="enter-btn" id="enter-btn">
+                        <i data-lucide="arrow-right" style="width: 20px; height: 20px; stroke-width: 2.2;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i data-lucide="map-pin" class="nav-icon"></i>
+                    <span>Locate Us</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="circle-dollar-sign" class="nav-icon"></i>
+                    <span>Exchange Rate</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="qr-code" class="nav-icon"></i>
+                    <span>Verify Receipt</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="phone" class="nav-icon"></i>
+                    <span>Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentPin = "";
+
+        function updatePinDisplay() {
+            for (let i = 0; i < 6; i++) {
+                const box = document.getElementById(`pin-${i}`);
+                if (i < currentPin.length) {
+                    box.innerText = "*";
+                    box.classList.add("filled");
+                } else {
+                    box.innerText = "";
+                    box.classList.remove("filled");
+                }
+            }
+
+            const enterBtn = document.getElementById("enter-btn");
+            if (currentPin.length === 6) {
+                enterBtn.classList.add("active");
+            } else {
+                enterBtn.classList.remove("active");
+            }
+        }
+
+        function appendPin(num) {
+            if (currentPin.length < 6) {
+                currentPin += num;
+                updatePinDisplay();
+            }
+        }
+
+        function removePin() {
+            if (currentPin.length > 0) {
+                currentPin = currentPin.slice(0, -1);
+                updatePinDisplay();
+            }
+        }
+    </script>
+</body>
+</html>
